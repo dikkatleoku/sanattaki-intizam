@@ -99,16 +99,16 @@ Doğruluğun kaynağı git'teki YAML dosyalarıdır; `ciktilar/nizam.db` bunlard
 ## Ekip ve iş bölümü
 
 - **Öğrenci** (GitHub: `melikemervetemel`): bilimsel yasalar: `kartlar/yasa/`, yasa-yasa bağlantıları `baglantilar/yasalar.yaml`.
-- **Danışman** (GitHub: `meaningshare`): ağırlıkla manevi kanat: `cizgeler/`, `esmalar/`, `maksadlar/`, olgu–yasa bağlantıları `baglantilar/kopruler.yaml`. Zaman zaman bilimsel kısımda da çalışır: yasa kartı yazar, yasa-yasa bağlantısı ekler veya öğrencinin kartlarını gözden geçirir (K-011).
+- **Danışman** (GitHub: `dikkatleoku`): ağırlıkla manevi kanat: `cizgeler/`, `esmalar/`, `maksadlar/`, olgu–yasa bağlantıları `baglantilar/kopruler.yaml`. Zaman zaman bilimsel kısımda da çalışır: yasa kartı yazar, yasa-yasa bağlantısı ekler veya öğrencinin kartlarını gözden geçirir (K-011).
 - **Hakemler (K-041):** bilim alanında öğrenci; ilahiyat, Risale ve bilim alanlarında danışman. Kartların ve (Faz 2'de) bağlantıların hakem onayı bunlardan gelir.
-- Kartın `sorumlu` alanı işi kimin yürüttüğünü gösterir: `doktora-ogrencisi` veya `danisman`. Yeni kartta kullanıcıya göre doldur (git kullanıcısı `meaningshare` ise `danisman`); yasa kartı olsa bile danışmanın yazdığı kart `danisman` olur.
+- Kartın `sorumlu` alanı işi kimin yürüttüğünü gösterir: `doktora-ogrencisi` veya `danisman`. Yeni kartta kullanıcıya göre doldur (git kullanıcısı `dikkatleoku` ise `danisman`); yasa kartı olsa bile danışmanın yazdığı kart `danisman` olur.
 - Danışman yasa alanında çalışırken öğrencinin üzerinde çalıştığı bir kartı doğrudan değiştirmek yerine önerisini birleştirme isteğinde yorum olarak bırakır; yeni bir yasa kartına başlamadan öğrencinin aynı yasaya başlamadığı kontrol edilir.
-- Ortak depo: `github.com/meaningshare/sanattaki-intizam` (**herkese açık**, K-020). İçine giren her şey geçmişiyle birlikte görünür: telifli metin (tefsir veya kitap PDF'i, uzun alıntı), parola, kişisel veri depoya konmaz; Risale alıntıları kısa ve kaynaklı kalır. Herkes kendi bilgisayarında çalışır; sunucu yalnız ağır işler içindir.
+- Ortak depo: `github.com/dikkatleoku/sanattaki-intizam` (**herkese açık**, K-020). İçine giren her şey geçmişiyle birlikte görünür: telifli metin (tefsir veya kitap PDF'i, uzun alıntı), parola, kişisel veri depoya konmaz; Risale alıntıları kısa ve kaynaklı kalır. Herkes kendi bilgisayarında çalışır; sunucu yalnız ağır işler içindir.
 - Ortak dosyalar (`kaynaklar/kaynakca.bib`, `notlar/karar-gunlugu.md`, `sema/`, `araclar/`) çakışmaya açıktır: kaynakçaya girdi, ilgili alanın bölümüne eklenir; şema ve araç değişikliği ayrı `sema/` veya `arac/` dalında, konuşularak yapılır.
 
 ## Web sitesi
 
-- Adres: https://meaningshare.github.io/sanattaki-intizam/ (`main`'e her birleştirmede GitHub derleyip yayınlar; `.github/workflows/site.yml`). Kullanıcıya bağlantı verirken bu adresleri kullan; yapılan iş ancak `main`'e birleşince orada görünür. Birleştirme isteğinin önizlemesi: isteğin Checks → Site → Artifacts. Oturuma bağlı bir `localhost` önizlemesini kalıcı adres olarak önerme.
+- Adres: https://dikkatleoku.github.io/sanattaki-intizam/ (`main`'e her birleştirmede GitHub derleyip yayınlar; `.github/workflows/site.yml`). Kullanıcıya bağlantı verirken bu adresleri kullan; yapılan iş ancak `main`'e birleşince orada görünür. Birleştirme isteğinin önizlemesi: isteğin Checks → Site → Artifacts. Oturuma bağlı bir `localhost` önizlemesini kalıcı adres olarak önerme.
 - Üst menü: Ana sayfa, Manevi, Olgular, Maddi, İlişki haritası, Durum, Veritabanı. Bütün sayfaları `araclar/site_uret.py` veritabanından üretir; yeni bir görünüm oraya eklenir.
   - **Ana sayfa:** Kur'an ve Esmâ ⟷ Risale-i Nur ⟷ Bilim.
   - **Manevi** `manevi.html`: solda bütün ayetler, isimler ve maksatlar; ortada Sözler'in çizgeleri kitap sırasıyla (K-063). Soldan seçilince ona bağlı çizgeler kalır. "Öz çizge" adı kullanılmaz (K-073).

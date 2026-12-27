@@ -48,7 +48,7 @@ Ayarlardan sonra PowerShell ve VS Code'u kapatıp yeniden açın.
 
 ```powershell
 cd C:\Calisma
-git clone https://github.com/meaningshare/sanattaki-intizam.git
+git clone https://github.com/dikkatleoku/sanattaki-intizam.git
 ```
 
 > Deponun geçmişi 2026-12-24'te sıfırlandı. O tarihten önce alınmış bir kopyayı kullanmayın ve ondan gönderim
@@ -100,7 +100,7 @@ quarto render ciktilar\slaytlar.qmd
 ## 2. GitHub ayarları
 
 - **Otomatik doğrulama** kendiliğinden çalışır (`.github/workflows/dogrula.yml`): her gönderimde ve her birleştirme isteğinde kartlar denetlenir, hata varsa istek kırmızı görünür.
-- **Site web'de** (`.github/workflows/site.yml`, K-020, K-030): `main`'e her birleştirmede GitHub veritabanını ve siteyi derler ve **https://meaningshare.github.io/sanattaki-intizam/** adresinde yayınlar; birkaç dakika sürer. Birleştirme isteklerinde yalnız derlenir (yayınlanmaz); önizleme, isteğin **Checks** sekmesinden **Site** çalıştırmasının **Artifacts** bölümünden indirilebilir (`site` dosyası; içindeki `index.html` açılır). Yayını elle yenilemek için **Actions → Site → Run workflow**. Slaytlar siteye konmaz; gerekince yerelde `slayt_uret.py` ve Quarto ile üretilir.
+- **Site web'de** (`.github/workflows/site.yml`, K-020, K-030): `main`'e her birleştirmede GitHub veritabanını ve siteyi derler ve **https://dikkatleoku.github.io/sanattaki-intizam/** adresinde yayınlar; birkaç dakika sürer. Birleştirme isteklerinde yalnız derlenir (yayınlanmaz); önizleme, isteğin **Checks** sekmesinden **Site** çalıştırmasının **Artifacts** bölümünden indirilebilir (`site` dosyası; içindeki `index.html` açılır). Yayını elle yenilemek için **Actions → Site → Run workflow**. Slaytlar siteye konmaz; gerekince yerelde `slayt_uret.py` ve Quarto ile üretilir.
 - **Bir kerelik ayar:** depo herkese açık olmalı (*Settings → General → Danger Zone → Change visibility → Public*) ve Pages açılmalı (*Settings → Pages → Build and deployment → Source: **GitHub Actions***). Depo herkese açık olduğu için içine giren her şey (geçmiş dahil) görünür: telifli metin (tefsir PDF'leri, kitap taramaları), parola veya kişisel veri depoya konmaz.
 - **İsteğe bağlı koruma:** *Settings → Branches* altından `main` dalı için "doğrudan gönderim yerine birleştirme isteği zorunlu" ve "doğrulama geçmeden birleştirme yok" kuralları konabilir. Özel depolarda bu özellik ücretli plan gerektirebilir; GitHub Education akademisyenlere bazı ücretli özellikleri ücretsiz sunuyor, başvurmaya değer.
 

@@ -1,3 +1,3 @@
 # Sanattaki İntizam
 
-https://meaningshare.github.io/sanattaki-intizam/
+https://dikkatleoku.github.io/sanattaki-intizam/

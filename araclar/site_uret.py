@@ -15,7 +15,7 @@
 
 Slaytlar siteye konmaz; gerekince yerelde slayt_uret.py + Quarto ile üretilir (K-030). Veri ciktilar/nizam.db'den okunur; önce
 python araclar/vt_derle.py çalıştırılmalı. GitHub her birleştirmede siteyi derleyip yayınlar:
-https://meaningshare.github.io/sanattaki-intizam/
+https://dikkatleoku.github.io/sanattaki-intizam/
 
 Kullanım:
     python araclar/site_uret.py              # ciktilar/nizam.db → ciktilar/*.html
@@ -38,7 +38,7 @@ import ortak
 from slayt_uret import ETIKET
 
 # GitHub'da derlenirken deponun güncel adı ortamdan gelir (depo yeniden adlandırılırsa bağlantılar bozulmasın)
-DEPO = "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "meaningshare/sanattaki-intizam")
+DEPO = "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "dikkatleoku/sanattaki-intizam")
 DOSYA_URL = DEPO + "/blob/main/"
 SAYFALAR = [("index.html", "Ana sayfa"), ("manevi.html", "Manevi"), ("olgular.html", "Olgular"), ("maddi/index.html", "Maddi"),
             ("harita.html", "İlişki haritası"), ("durum.html", "Durum"), ("veritabani.html", "Veritabanı")]
