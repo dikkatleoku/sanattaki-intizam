@@ -255,6 +255,7 @@ button.maksad, a.maksad { display:inline-block; color:var(--maksad); border:1px 
 .cz-satir { border-bottom:1px solid var(--cizgi); padding:.6rem .1rem; } .cz-satir[hidden] { display:none; }
 .cz-satir h3 { margin:0; font-size:1.05rem; } .cz-satir h3 a { color:#2b261d; text-decoration:none; } .cz-satir h3 a:hover { text-decoration:underline; }
 .cz-satir h3 span { font-weight:400; color:var(--soluk); font-size:.85rem; } .cz-satir p { margin:.1rem 0 0; color:#4a4438; font-size:.93rem; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.sollu.kapali { grid-template-columns:minmax(0,1fr); } .sollu.kapali .sol { display:none; }
 @media (max-width: 900px) { .sollu { grid-template-columns:minmax(0,1fr); gap:1rem; }
   .sol { position:static; max-height:46vh; border-right:none; border:1px solid var(--cizgi); border-radius:8px; padding:.6rem .8rem; background:var(--kagit); } }
 /* İlişki haritası: sütunlar; seçilenin bağları çizgiyle */
@@ -483,6 +484,21 @@ BAG_JS = """<script>
 </script>"""
 
 
+# Manevi sayfasında sol sütunu gizleyen düğme; seçim tarayıcıda hatırlanır (Maddi'deki yasa menüsü gibi)
+SOL_DUGME = """<div class="agac-cubuk"><button type="button" class="agac-dugme" id="sol-dugme" aria-controls="sol" aria-expanded="true">☰ Ayet, esmâ ve maksatları gizle</button></div>"""
+SOL_ILK = """<script>try{if(localStorage.getItem('sol-kapali')==='1')document.getElementById('sollu').classList.add('kapali')}catch(e){}</script>"""
+SOL_JS = """<script>
+(function () {
+  var d = document.getElementById('sol-dugme'), k = document.getElementById('sollu');
+  function yaz() { var kap = k.classList.contains('kapali'); d.setAttribute('aria-expanded', kap ? 'false' : 'true');
+    d.textContent = '☰ Ayet, esmâ ve maksatları ' + (kap ? 'göster' : 'gizle'); }
+  d.addEventListener('click', function () { var kap = k.classList.toggle('kapali'); yaz();
+    try { localStorage.setItem('sol-kapali', kap ? '1' : '0'); } catch (e) {} });
+  yaz();
+})();
+</script>"""
+
+
 def ayet_adi(ad: str) -> str:
     """'Rûm 17-18' → '17-18'."""
     return ad.rsplit(" ", 1)[1]
@@ -519,8 +535,8 @@ def manevi_sayfasi(veri: Veri) -> str:
             f'<article class="cz-satir" id="{e(c["id"])}" data-b="{e(" ".join(sorted(baglar[c["id"]])))}" data-ara="{e(ara)}">'
             f'<h3><a href="manevi/{e(cizge_dosyasi(c))}">{e(v["ad"]["tr"])}</a>' + (f" <span>({maksad})</span>" if maksad else "")
             + "</h3>" + (f'<p>{e(kok["etiket"])}</p>' if kok else "") + "</article>")
-    govde = f"""<div class="sollu">
-<aside class="sol" aria-label="Çizgelerin bağlandığı ayetler ve isimler">
+    govde = f"""{SOL_DUGME}<div class="sollu" id="sollu">{SOL_ILK}
+<aside class="sol" id="sol" aria-label="Çizgelerin bağlandığı ayetler, isimler ve maksatlar">
 <h2>Ayetler <span>{len(ayet_cizge)}</span></h2><div>{ayet_html}</div>
 <h2 class="es">Esmâ <span>{len(isim_cizge)}</span></h2><div>{isim_html}</div>
 <h2 class="mk">Maksatlar</h2><div class="az">{maksad_html}</div></aside>
@@ -543,7 +559,7 @@ def manevi_sayfasi(veri: Veri) -> str:
   ara.addEventListener('input', suz);
 })();
 </script>"""
-    return sayfa(veri, "manevi.html", "Manevi", govde, son_ek=betik + BAG_JS, genis=True)
+    return sayfa(veri, "manevi.html", "Manevi", govde, son_ek=betik + BAG_JS + SOL_JS, genis=True)
 
 
 # --- İlişki haritası: ayet ve isim → Söz → olgu → yasa ---------------------------------------
