@@ -484,17 +484,18 @@ BAG_JS = """<script>
 </script>"""
 
 
-# Manevi ve çizge sayfalarında sol sütunu gizleyen düğme; seçim tarayıcıda hatırlanır ve bu sayfalarda ortaktır.
+# Manevi ve çizge sayfalarında sol sütunu açıp kapatan düğme. Sütun açılışta gizlidir
+# (danışman, 2026-12-28); açılırsa aynı sekmede bu sayfalar arasında gezerken açık kalır.
 # Düğmede yalnız simge var, yazı yok (danışman, 2026-12-28); adı ekran okuyucu ve ipucu için.
 SOL_DUGME = """<div class="agac-cubuk"><button type="button" class="agac-dugme" id="sol-dugme" aria-controls="sol" aria-expanded="true" aria-label="Sol sütunu gizle" title="Sol sütunu gizle">☰</button></div>"""
-SOL_ILK = """<script>try{if(localStorage.getItem('sol-kapali')==='1')document.getElementById('sollu').classList.add('kapali')}catch(e){}</script>"""
+SOL_ILK = """<script>(function(){var a=false;try{a=sessionStorage.getItem('sol-acik')==='1'}catch(e){}if(!a)document.getElementById('sollu').classList.add('kapali')})()</script>"""
 SOL_JS = """<script>
 (function () {
   var d = document.getElementById('sol-dugme'), k = document.getElementById('sollu');
   function yaz() { var kap = k.classList.contains('kapali'); d.setAttribute('aria-expanded', kap ? 'false' : 'true');
     d.title = 'Sol sütunu ' + (kap ? 'göster' : 'gizle'); d.setAttribute('aria-label', d.title); }
   d.addEventListener('click', function () { var kap = k.classList.toggle('kapali'); yaz();
-    try { localStorage.setItem('sol-kapali', kap ? '1' : '0'); } catch (e) {} });
+    try { sessionStorage.setItem('sol-acik', kap ? '0' : '1'); } catch (e) {} });
   yaz();
 })();
 </script>"""
