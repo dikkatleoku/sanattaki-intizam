@@ -484,14 +484,15 @@ BAG_JS = """<script>
 </script>"""
 
 
-# Manevi sayfasında sol sütunu gizleyen düğme; seçim tarayıcıda hatırlanır (Maddi'deki yasa menüsü gibi)
-SOL_DUGME = """<div class="agac-cubuk"><button type="button" class="agac-dugme" id="sol-dugme" aria-controls="sol" aria-expanded="true">☰ Ayet, esmâ ve maksatları gizle</button></div>"""
+# Manevi ve çizge sayfalarında sol sütunu gizleyen düğme; seçim tarayıcıda hatırlanır ve bu sayfalarda ortaktır.
+# Düğmede yalnız simge var, yazı yok (danışman, 2026-12-28); adı ekran okuyucu ve ipucu için.
+SOL_DUGME = """<div class="agac-cubuk"><button type="button" class="agac-dugme" id="sol-dugme" aria-controls="sol" aria-expanded="true" aria-label="Sol sütunu gizle" title="Sol sütunu gizle">☰</button></div>"""
 SOL_ILK = """<script>try{if(localStorage.getItem('sol-kapali')==='1')document.getElementById('sollu').classList.add('kapali')}catch(e){}</script>"""
 SOL_JS = """<script>
 (function () {
   var d = document.getElementById('sol-dugme'), k = document.getElementById('sollu');
   function yaz() { var kap = k.classList.contains('kapali'); d.setAttribute('aria-expanded', kap ? 'false' : 'true');
-    d.textContent = '☰ Ayet, esmâ ve maksatları ' + (kap ? 'göster' : 'gizle'); }
+    d.title = 'Sol sütunu ' + (kap ? 'göster' : 'gizle'); d.setAttribute('aria-label', d.title); }
   d.addEventListener('click', function () { var kap = k.classList.toggle('kapali'); yaz();
     try { localStorage.setItem('sol-kapali', kap ? '1' : '0'); } catch (e) {} });
   yaz();
@@ -1324,7 +1325,7 @@ def cizge_solu(veri: Veri, c: dict) -> str:
     isimler = Counter(x["esma"] for x in veri.cizge_esma if x["cizge"] == c["id"])
     ayet = "".join(ayet_dugmesi(a[3], a[:3]) for a in ayetler)
     isim = "".join(isim_dugmesi(veri.ad(i), i.split(".", 1)[1], n) for i, n in isimler.most_common())
-    return (f'<aside class="sol" aria-label="Çizgenin bağlandığı ayetler ve isimler"><h2>Ayetler <span>{len(ayetler)}</span></h2>'
+    return (f'<aside class="sol" id="sol" aria-label="Çizgenin bağlandığı ayetler ve isimler"><h2>Ayetler <span>{len(ayetler)}</span></h2>'
             f'<div{" class=az" if len(ayetler) < 9 else ""}>{ayet or "<p>Bu çizgede ayet anılmıyor.</p>"}</div>'
             f'<h2 class="es">Esmâ <span>{len(isimler)}</span></h2><div{' class=az' if len(isimler) < 9 else ''}>{isim}</div></aside>')
 
@@ -1351,10 +1352,10 @@ def cizge_sayfasi(veri: Veri, c: dict) -> str:
               '<span><i style="background:#f7e8ee"></i>Esmâ</span></p>')
     govde = f"""<h1>{e(v["ad"]["tr"])}{maksad}</h1>
 {kapsam}{lejant}
-<div class="sollu">{cizge_solu(veri, c)}
+{SOL_DUGME}<div class="sollu" id="sollu">{SOL_ILK}{cizge_solu(veri, c)}
 <div><div class="secim" hidden><span></span><a target="_blank" rel="noopener">Ayeti oku ↗</a><button type="button">Seçimi kaldır</button></div>
 <div class="cz">{'<div class="cz-ok" aria-hidden="true">↓</div>'.join(govde_parca)}</div></div></div>"""
-    return sayfa(veri, "manevi/" + cizge_dosyasi(c), v["ad"]["tr"], govde, son_ek=CZ_JS + BAG_JS, kok=kok, menu="manevi.html",
+    return sayfa(veri, "manevi/" + cizge_dosyasi(c), v["ad"]["tr"], govde, son_ek=CZ_JS + BAG_JS + SOL_JS, kok=kok, menu="manevi.html",
                  kaynak_satiri=False, genis=True)
 
 
